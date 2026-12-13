@@ -24,14 +24,14 @@
     { n: 13, title: 'محشي مشكل', price: '90 جنيه', value: 90, group: 'mahshi', photo: 'moshakal.jpg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
     { n: 14, title: 'محشي بتنجان', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'betengan.jpg', alt: 'باذنجان محشي في علبة بلاستيك' },
     { n: 15, title: 'وجبات الخير', price: 'تبدأ من 85 جنيه', value: 85, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' },
-    { n: 16, title: 'محشي فلفل', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: null, alt: 'فلفل أخضر صغير محشي بالأرز على طبق' },
+    { n: 16, title: 'محشي فلفل', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'pepper.svg', alt: 'فلفل أخضر صغير محشي بالأرز على طبق' },
     { n: 17, title: 'كوسة متقورة', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: 'كوسة مقورة جاهزة للحشي في صينية' },
     { n: 18, title: 'بتنجان متقور', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: '' },
-    { n: 19, title: 'كيس صلصة بيور', price: '40 جنيه', value: 40, group: 'prep', photo: null, alt: 'كيس صلصة طماطم بيور' },
+    { n: 19, title: 'كيس صلصة بيور', price: '40 جنيه', value: 40, group: 'prep', photo: 'salsa.svg', alt: 'كيس صلصة طماطم بيور' },
     { n: 20, title: 'كيس خضرة', price: '20 جنيه', value: 20, group: 'prep', photo: null, alt: '' },
     { n: 21, title: 'كيس بسلة', price: '60 جنيه', value: 60, group: 'prep', photo: null, alt: '' },
     { n: 22, title: 'كيس قلقاس مسلوق', price: '50 جنيه', value: 50, group: 'prep', photo: null, alt: '' },
-    { n: 23, title: 'شيش طاووق', price: '270 جنيه', value: 270, group: 'tawook', photo: null, alt: 'أسياخ شيش طاووق متبلة على صينية' },
+    { n: 23, title: 'شيش طاووق', price: '270 جنيه', value: 270, group: 'tawook', photo: 'shish.svg', alt: 'أسياخ شيش طاووق متبلة على صينية' },
     { n: 24, title: 'فلفل متقور', price: '35 جنيه', value: 35, group: 'prep', photo: null, alt: '' },
   ];
 
