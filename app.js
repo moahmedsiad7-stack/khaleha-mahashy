@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  var TILE_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 13c8.5 6.5 13 13 13 19.5A13 13 0 0 1 19 32.5C19 26 23.5 19.5 32 13z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M32 21v22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M24 33l8 5 8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   var WA = '201032904733';
   var DELIVERY_FEE = 50;
   var DELIVERY_AREA = 'العاشر من رمضان';
@@ -21,7 +23,15 @@
     { n: 12, title: 'كرنب مسلوق', price: '60 جنيه', value: 60, group: 'plates', photo: 'karnab-maslooq.jpg', alt: 'ورق كرنب مسلوق في كيس بلاستيك' },
     { n: 13, title: 'محشي مشكل', price: '90 جنيه', value: 90, group: 'mahshi', photo: 'moshakal.jpg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
     { n: 14, title: 'محشي بتنجان', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'betengan.jpg', alt: 'باذنجان محشي في علبة بلاستيك' },
-    { n: 15, title: 'وجبات الخير', price: 'تبدأ من 85 جنيه', value: 85, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' }
+    { n: 15, title: 'وجبات الخير', price: 'تبدأ من 85 جنيه', value: 85, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' },
+    { n: 16, title: 'محشي فلفل', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'pepper.svg', alt: 'فلفل أخضر صغير محشي بالأرز على طبق' },
+    { n: 17, title: 'كوسة متقورة', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: 'كوسة مقورة جاهزة للحشي في صينية' },
+    { n: 18, title: 'بتنجان متقور', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: '' },
+    { n: 19, title: 'كيس صلصة بيور', price: '40 جنيه', value: 40, group: 'prep', photo: 'salsa.svg', alt: 'كيس صلصة طماطم بيور' },
+    { n: 20, title: 'كيس خضرة', price: '20 جنيه', value: 20, group: 'prep', photo: null, alt: '' },
+    { n: 21, title: 'كيس بسلة', price: '60 جنيه', value: 60, group: 'prep', photo: null, alt: '' },
+    { n: 22, title: 'كيس قلقاس مسلوق', price: '50 جنيه', value: 50, group: 'prep', photo: null, alt: '' },
+    { n: 23, title: 'شيش طاووق', price: '270 جنيه', value: 270, group: 'tawook', photo: 'shish.svg', alt: 'أسياخ شيش طاووق متبلة على صينية' }
   ];
 
   var filters = [
@@ -29,6 +39,8 @@
     { id: 'mahshi', label: 'محشي' },
     { id: 'plates', label: 'أطباق وصواني' },
     { id: 'ready', label: 'جاهز للتسوية' },
+    { id: 'prep', label: 'توضيب خضار' },
+    { id: 'tawook', label: 'الفراخ المتبلة' },
     { id: 'khair', label: 'وجبات الخير' }
   ];
 
@@ -103,14 +115,21 @@
       media.type = 'button';
       media.className = 'card-media';
       media.setAttribute('aria-label', d.title + '، ' + d.price + '. افتح التفاصيل');
-      var img = document.createElement('img');
-      img.src = d.photo;
-      img.alt = d.alt;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.width = 400;
-      img.height = 400;
-      media.appendChild(img);
+      if (d.photo) {
+        var img = document.createElement('img');
+        img.src = d.photo;
+        img.alt = d.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 400;
+        img.height = 400;
+        media.appendChild(img);
+      } else {
+        var tile = document.createElement('span');
+        tile.className = 'card-tile';
+        tile.innerHTML = TILE_SVG;
+        media.appendChild(tile);
+      }
       if (d.ready) {
         var tag = document.createElement('span');
         tag.className = 'tag';
@@ -214,12 +233,19 @@
       var li = document.createElement('li');
       li.className = 'line';
 
-      var img = document.createElement('img');
-      img.className = 'line-img';
-      img.src = l.dish.photo;
-      img.alt = '';
-      img.width = 54;
-      img.height = 54;
+      var img;
+      if (l.dish.photo) {
+        img = document.createElement('img');
+        img.className = 'line-img';
+        img.src = l.dish.photo;
+        img.alt = '';
+        img.width = 54;
+        img.height = 54;
+      } else {
+        img = document.createElement('span');
+        img.className = 'line-tile';
+        img.innerHTML = TILE_SVG;
+      }
 
       var main = document.createElement('div');
       main.className = 'line-main';
@@ -298,8 +324,17 @@
   function openSheet(d) {
     sheetDish = d;
     sheetQty = 1;
-    $('dishPhoto').src = d.photo;
-    $('dishPhoto').alt = d.alt;
+    if (d.photo) {
+      $('dishPhoto').src = d.photo;
+      $('dishPhoto').alt = d.alt;
+      $('dishPhoto').hidden = false;
+      $('dishTile').hidden = true;
+    } else {
+      $('dishPhoto').removeAttribute('src');
+      $('dishPhoto').alt = '';
+      $('dishPhoto').hidden = true;
+      $('dishTile').hidden = false;
+    }
     $('dishName').textContent = d.title;
     $('dishPrice').textContent = d.price;
     $('dishNote').textContent = d.from
@@ -528,6 +563,10 @@
   }
 
   /* ---------- init ---------- */
+  var introEl = document.getElementById('heroIntro');
+  if (introEl) {
+    introEl.textContent = dishes.length + ' صنف من المحشي والأطباق والصواني. الطلب والاستفسار على واتساب.';
+  }
   renderChips();
   renderGrid();
   paintCart();
