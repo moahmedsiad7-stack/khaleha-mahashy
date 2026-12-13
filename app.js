@@ -33,6 +33,7 @@
     { n: 22, title: 'كيس قلقاس مسلوق', price: '50 جنيه', value: 50, group: 'prep', photo: null, alt: '' },
     { n: 23, title: 'شيش طاووق', price: '270 جنيه', value: 270, group: 'tawook', photo: 'shish.svg', alt: 'أسياخ شيش طاووق متبلة على صينية' },
     { n: 24, title: 'فلفل متقور', price: '35 جنيه', value: 35, group: 'prep', photo: null, alt: '' },
+    { n: 25, title: 'بانيه متبل', price: '270 جنيه', value: 270, group: 'tawook', photo: 'baneh.svg', alt: 'بانيه متبل مغطى بالبقسماط في علبة بلاستيك' }
   ];
 
   var filters = [
