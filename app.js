@@ -9,7 +9,7 @@
   var dishes = [
     { n: 1, title: 'محشي ورق عنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'warak.jpg', alt: 'محشي ورق عنب في علبة بلاستيك' },
     { n: 2, title: 'محشي كرنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'karnab.jpg', alt: 'لفائف محشي كرنب وكوسة في علبتين' },
-    { n: 3, title: 'محشي كوسة', price: '90 جنيه', value: 90, group: 'mahshi', photo: 'koosa.jpg', alt: 'كوسة محشية في علبة بلاستيك' },
+    { n: 3, title: 'محشي كوسة', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'koosa.jpg', alt: 'كوسة محشية في علبة بلاستيك' },
     { n: 4, title: 'حمام', price: '300 جنيه', value: 300, group: 'plates', photo: 'hamam.jpg', alt: 'حمام محمر في ورق فويل' },
     { n: 5, title: 'صينية جلاش', price: '270 جنيه', value: 270, group: 'plates', photo: 'gelaa.jpg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
     { n: 6, title: 'كفتة حاتي', price: '325 جنيه', value: 325, group: 'plates', photo: 'kafta-hati.jpg', alt: 'أصابع كفتة في علبتين' },
@@ -17,7 +17,7 @@
     { n: 8, title: 'فراخ متبلة', price: '250 جنيه', value: 250, group: 'plates', photo: 'farakh-motabla.jpg', alt: 'قطع فراخ متبلة في كيس بلاستيك' },
     { n: 9, title: 'ممبار بلدي متحمر', price: '300 جنيه', value: 300, group: 'plates', photo: 'mombar.jpg', alt: 'ممبار بلدي متحمر بالبقدونس في ورق فويل' },
     { n: 10, title: 'صينية بطاطس بالفراخ', price: '300 جنيه', value: 300, group: 'plates', photo: 'batates.jpg', alt: 'صينية بطاطس بالفراخ في صينية فويل' },
-    { n: 11, title: 'محشي بصل', price: '95 جنيه', value: 95, group: 'mahshi', photo: 'basal.jpg', alt: 'بصل محشي في علبة بلاستيك' },
+    { n: 11, title: 'محشي بصل', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'basal.jpg', alt: 'بصل محشي في علبة بلاستيك' },
     { n: 12, title: 'كرنب مسلوق', price: '60 جنيه', value: 60, group: 'plates', photo: 'karnab-maslooq.jpg', alt: 'ورق كرنب مسلوق في كيس بلاستيك' },
     { n: 13, title: 'محشي مشكل', price: '90 جنيه', value: 90, group: 'mahshi', photo: 'moshakal.jpg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
     { n: 14, title: 'محشي بتنجان', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'betengan.jpg', alt: 'باذنجان محشي في علبة بلاستيك' },
