@@ -1,0 +1,523 @@
+/* خليها محاشي — cart + order */
+(function () {
+  'use strict';
+
+  var WA = '201032904733';
+
+  var dishes = [
+    { n: 1, title: 'محشي ورق عنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'warak.jpg', alt: 'محشي ورق عنب في علبة بلاستيك' },
+    { n: 2, title: 'محشي كرنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'karnab.jpg', alt: 'لفائف محشي كرنب وكوسة في علبتين' },
+    { n: 3, title: 'محشي كوسة', price: '90 جنيه', value: 90, group: 'mahshi', photo: 'koosa.jpg', alt: 'كوسة محشية في علبة بلاستيك' },
+    { n: 4, title: 'حمام', price: '300 جنيه', value: 300, group: 'plates', photo: 'hamam.jpg', alt: 'حمام محمر في ورق فويل' },
+    { n: 5, title: 'صينية جلاش', price: '270 جنيه', value: 270, group: 'plates', photo: 'gelaa.jpg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
+    { n: 6, title: 'كفتة حاتي', price: '325 جنيه', value: 325, group: 'plates', photo: 'kafta-hati.jpg', alt: 'أصابع كفتة في علبتين' },
+    { n: 7, title: 'كفتة روز', price: '260 جنيه', value: 260, group: 'plates', photo: 'kafta-rose.jpg', alt: 'أصابع كفتة وردية مرتبة في علبة' },
+    { n: 8, title: 'فراخ متبلة', price: '250 جنيه', value: 250, group: 'plates', photo: 'farakh-motabla.jpg', alt: 'قطع فراخ متبلة في كيس بلاستيك' },
+    { n: 9, title: 'ممبار بلدي متحمر', price: '300 جنيه', value: 300, group: 'plates', photo: 'mombar.jpg', alt: 'ممبار بلدي متحمر بالبقدونس في ورق فويل' },
+    { n: 10, title: 'صينية بطاطس بالفراخ', price: '300 جنيه', value: 300, group: 'plates', photo: 'batates.jpg', alt: 'صينية بطاطس بالفراخ في صينية فويل' },
+    { n: 11, title: 'محشي بصل', price: '95 جنيه', value: 95, group: 'mahshi', photo: 'basal.jpg', alt: 'بصل محشي في علبة بلاستيك' },
+    { n: 12, title: 'كرنب مسلوق', price: '60 جنيه', value: 60, group: 'plates', photo: 'karnab-maslooq.jpg', alt: 'ورق كرنب مسلوق في كيس بلاستيك' },
+    { n: 13, title: 'محشي مشكل', price: '90 جنيه', value: 90, group: 'mahshi', photo: 'moshakal.jpg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
+    { n: 14, title: 'محشي بتنجان', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'betengan.jpg', alt: 'باذنجان محشي في علبة بلاستيك' },
+    { n: 15, title: 'وجبات الخير', price: 'تبدأ من 85 جنيه', value: 85, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' }
+  ];
+
+  var filters = [
+    { id: 'all', label: 'كل الأصناف' },
+    { id: 'mahshi', label: 'محشي' },
+    { id: 'plates', label: 'أطباق وصواني' },
+    { id: 'ready', label: 'جاهز للتسوية' },
+    { id: 'khair', label: 'وجبات الخير' }
+  ];
+
+  var byId = {};
+  dishes.forEach(function (d) { byId[d.n] = d; });
+
+  var CART_KEY = 'khaleha.cart.v1';
+  var INFO_KEY = 'khaleha.info.v1';
+
+  var cart = load(CART_KEY, {});
+  var active = 'all';
+  var sheetDish = null;
+  var sheetQty = 1;
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('grid');
+  var chips = $('chips');
+  var countEl = $('count');
+  var emptyEl = $('empty');
+  var cartBtn = $('cartBtn');
+  var cartCount = $('cartCount');
+
+  function money(n) { return n.toLocaleString('en-US') + ' جنيه'; }
+
+  /* ---------- catalog ---------- */
+  function shown() {
+    if (active === 'all') return dishes;
+    if (active === 'ready') return dishes.filter(function (d) { return d.ready; });
+    return dishes.filter(function (d) { return d.group === active; });
+  }
+
+  function renderChips() {
+    chips.innerHTML = '';
+    filters.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (active === f.id ? ' is-on' : '');
+      b.textContent = f.label;
+      b.setAttribute('aria-pressed', active === f.id ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        active = f.id;
+        renderChips();
+        renderGrid();
+      });
+      chips.appendChild(b);
+    });
+  }
+
+  function renderGrid() {
+    var list = shown();
+    countEl.textContent = list.length === dishes.length
+      ? dishes.length + ' صنف'
+      : list.length + ' من ' + dishes.length + ' صنف';
+    emptyEl.hidden = list.length !== 0;
+    grid.innerHTML = '';
+    list.forEach(function (d, i) {
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.style.animationDelay = Math.min(i * 22, 220) + 'ms';
+
+      var media = document.createElement('button');
+      media.type = 'button';
+      media.className = 'card-media';
+      media.setAttribute('aria-label', d.title + '، ' + d.price + '. افتح التفاصيل');
+      var img = document.createElement('img');
+      img.src = d.photo;
+      img.alt = d.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 400;
+      img.height = 400;
+      media.appendChild(img);
+      if (d.ready) {
+        var tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = 'جاهز للتسوية';
+        media.appendChild(tag);
+      }
+      media.addEventListener('click', function () { openSheet(d); });
+
+      var body = document.createElement('div');
+      body.className = 'card-body';
+
+      var name = document.createElement('h3');
+      name.className = 'card-name';
+      name.textContent = d.title;
+
+      var foot = document.createElement('div');
+      foot.className = 'card-foot';
+
+      var pill = document.createElement('span');
+      pill.className = 'pill';
+      pill.textContent = d.price;
+
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'add';
+      add.textContent = 'اطلب';
+      add.setAttribute('aria-label', 'أضف ' + d.title + ' للسلة');
+      add.addEventListener('click', function () {
+        addToCart(d.n, 1);
+        add.textContent = 'اتضاف ✓';
+        add.classList.add('is-added');
+        window.setTimeout(function () {
+          add.textContent = 'اطلب';
+          add.classList.remove('is-added');
+        }, 1100);
+      });
+
+      foot.appendChild(pill);
+      foot.appendChild(add);
+      body.appendChild(name);
+      body.appendChild(foot);
+      card.appendChild(media);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- cart ---------- */
+  function cartLines() {
+    return Object.keys(cart).map(function (k) { return byId[k]; }).filter(Boolean).map(function (d) {
+      return { dish: d, qty: cart[d.n] };
+    });
+  }
+
+  function cartTotal() {
+    var total = 0, fixedCount = 0, fromItems = [];
+    cartLines().forEach(function (l) {
+      if (l.dish.from) { fromItems.push(l.dish.title); return; }
+      total += l.dish.value * l.qty;
+      fixedCount += l.qty;
+    });
+    return { total: total, fixedCount: fixedCount, fromItems: fromItems };
+  }
+
+  function itemCount() {
+    return Object.keys(cart).reduce(function (sum, k) { return sum + cart[k]; }, 0);
+  }
+
+  function addToCart(n, qty) {
+    cart[n] = Math.min(20, (cart[n] || 0) + qty);
+    save(CART_KEY, cart);
+    paintCart();
+    toast(byId[n].title + ' اتضاف للسلة');
+    cartCount.classList.remove('bump');
+    void cartCount.offsetWidth;
+    cartCount.classList.add('bump');
+  }
+
+  function setQty(n, qty) {
+    if (qty <= 0) delete cart[n];
+    else cart[n] = Math.min(20, qty);
+    save(CART_KEY, cart);
+    paintCart();
+  }
+
+  function paintCart() {
+    var n = itemCount();
+    cartCount.textContent = n;
+    cartCount.hidden = n === 0;
+    cartBtn.setAttribute('aria-label', n === 0 ? 'سلة الطلب، فاضية' : 'سلة الطلب، ' + n + ' أصناف');
+
+    var lines = $('lines');
+    lines.innerHTML = '';
+    var list = cartLines();
+    $('cartEmpty').hidden = list.length > 0;
+    $('totals').hidden = list.length === 0;
+    $('toCheckout').disabled = list.length === 0;
+
+    list.forEach(function (l) {
+      var li = document.createElement('li');
+      li.className = 'line';
+
+      var img = document.createElement('img');
+      img.className = 'line-img';
+      img.src = l.dish.photo;
+      img.alt = '';
+      img.width = 54;
+      img.height = 54;
+
+      var main = document.createElement('div');
+      main.className = 'line-main';
+      var nm = document.createElement('div');
+      nm.className = 'line-name';
+      nm.textContent = l.dish.title;
+      var unit = document.createElement('div');
+      unit.className = 'line-unit';
+      unit.textContent = l.dish.from ? 'تبدأ من 85 جنيه' : l.dish.price;
+      main.appendChild(nm);
+      main.appendChild(unit);
+
+      var side = document.createElement('div');
+      side.className = 'line-side';
+      var topRow = document.createElement('div');
+      topRow.className = 'line-top';
+
+      var q = document.createElement('div');
+      q.className = 'line-qty';
+      q.setAttribute('role', 'group');
+      q.setAttribute('aria-label', 'كمية ' + l.dish.title);
+      var minus = document.createElement('button');
+      minus.type = 'button';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'قلل كمية ' + l.dish.title);
+      var val = document.createElement('span');
+      val.textContent = l.qty;
+      val.setAttribute('aria-live', 'polite');
+      var plus = document.createElement('button');
+      plus.type = 'button';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'زود كمية ' + l.dish.title);
+      plus.disabled = l.qty >= 20;
+      minus.addEventListener('click', function () { setQty(l.dish.n, l.qty - 1); });
+      plus.addEventListener('click', function () { setQty(l.dish.n, l.qty + 1); });
+      q.appendChild(minus);
+      q.appendChild(val);
+      q.appendChild(plus);
+
+      var tot = document.createElement('div');
+      tot.className = 'line-total';
+      tot.textContent = l.dish.from ? 'السعر على واتساب' : money(l.dish.value * l.qty);
+
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'line-remove';
+      rm.textContent = 'شيل';
+      rm.setAttribute('aria-label', 'شيل ' + l.dish.title + ' من السلة');
+      rm.addEventListener('click', function () { setQty(l.dish.n, 0); });
+
+      topRow.appendChild(tot);
+      topRow.appendChild(rm);
+      side.appendChild(topRow);
+      side.appendChild(q);
+
+      li.appendChild(img);
+      li.appendChild(main);
+      li.appendChild(side);
+      lines.appendChild(li);
+    });
+
+    var t = cartTotal();
+    $('totalValue').textContent = money(t.total);
+    var note = $('totalNote');
+    if (t.fromItems.length) {
+      note.hidden = false;
+      note.textContent = 'الإجمالي محسوب على الأصناف بسعر ثابت. ' + t.fromItems.join('، ') + ' سعرها بيتحدد على واتساب.';
+    } else {
+      note.hidden = true;
+    }
+  }
+
+  /* ---------- dish sheet ---------- */
+  function openSheet(d) {
+    sheetDish = d;
+    sheetQty = 1;
+    $('dishPhoto').src = d.photo;
+    $('dishPhoto').alt = d.alt;
+    $('dishName').textContent = d.title;
+    $('dishPrice').textContent = d.price;
+    $('dishNote').textContent = d.from
+      ? 'تبدأ من 85 جنيه، والتفاصيل تتفق عليها على واتساب.'
+      : (d.ready ? 'جاهز للتسوية. اختار الكمية وزودها على سلة الطلب.' : 'اختار الكمية وزودها على سلة الطلب.');
+    $('qVal').textContent = '1';
+    $('qMinus').disabled = true;
+    $('qPlus').disabled = false;
+    $('dishWrap').hidden = false;
+    lockScroll(true);
+    $('dishWrap').querySelector('.sheet-x').focus();
+  }
+
+  function closeSheet() {
+    $('dishWrap').hidden = true;
+    lockScroll(false);
+  }
+
+  $('qMinus').addEventListener('click', function () {
+    sheetQty = Math.max(1, sheetQty - 1);
+    $('qVal').textContent = sheetQty;
+    $('qMinus').disabled = sheetQty === 1;
+    $('qPlus').disabled = sheetQty >= 20;
+  });
+  $('qPlus').addEventListener('click', function () {
+    sheetQty = Math.min(20, sheetQty + 1);
+    $('qVal').textContent = sheetQty;
+    $('qMinus').disabled = sheetQty === 1;
+    $('qPlus').disabled = sheetQty >= 20;
+  });
+  $('dishAdd').addEventListener('click', function () {
+    if (!sheetDish) return;
+    addToCart(sheetDish.n, sheetQty);
+    closeSheet();
+  });
+
+  /* ---------- cart panel ---------- */
+  function openCart() {
+    showStep('cart');
+    $('cartWrap').hidden = false;
+    lockScroll(true);
+  }
+  function closeCart() {
+    $('cartWrap').hidden = true;
+    lockScroll(false);
+  }
+  function showStep(step) {
+    $('stepCart').hidden = step !== 'cart';
+    $('stepForm').hidden = step !== 'form';
+    $('cartTitle').textContent = step === 'cart' ? 'سلة الطلب' : 'بيانات التوصيل';
+    if (step === 'form') {
+      prefill();
+      updatePreview();
+      window.setTimeout(function () { $('fName').focus(); }, 60);
+    }
+    document.querySelector('.cart-body').scrollTop = 0;
+  }
+
+  cartBtn.addEventListener('click', openCart);
+  $('heroOrder').addEventListener('click', function () {
+    if (itemCount() === 0) {
+      document.querySelector('.catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('اختار صنف الأول، والسلة هتتجمع لوحدها');
+      return;
+    }
+    openCart();
+  });
+  $('toCheckout').addEventListener('click', function () { showStep('form'); });
+  $('backToCart').addEventListener('click', function () { showStep('cart'); });
+
+  document.addEventListener('click', function (e) {
+    var close = e.target.closest('[data-close]');
+    if (!close) return;
+    if (close.getAttribute('data-close') === 'dish') closeSheet();
+    else closeCart();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('dishWrap').hidden) closeSheet();
+    else if (!$('cartWrap').hidden) closeCart();
+  });
+
+  var scrollY = 0;
+  function lockScroll(on) {
+    if (on) {
+      if (document.body.classList.contains('is-locked')) return;
+      scrollY = window.scrollY;
+      document.body.style.top = -scrollY + 'px';
+      document.body.classList.add('is-locked');
+    } else {
+      if (!$('dishWrap').hidden || !$('cartWrap').hidden) return;
+      document.body.classList.remove('is-locked');
+      document.body.style.top = '';
+      window.scrollTo(0, scrollY);
+    }
+  }
+
+  /* ---------- checkout ---------- */
+  var FIELDS = ['fName', 'fPhone', 'fArea', 'fAddress', 'fTime', 'fNotes'];
+
+  function prefill() {
+    var info = load(INFO_KEY, {});
+    FIELDS.forEach(function (id) {
+      var key = id.slice(1).toLowerCase();
+      if (info[key] && !$(id).value) $(id).value = info[key];
+    });
+  }
+
+  function readForm() {
+    var out = {};
+    FIELDS.forEach(function (id) { out[id.slice(1).toLowerCase()] = $(id).value.trim(); });
+    return out;
+  }
+
+  function valid(v) {
+    var phone = v.phone.replace(/[^\d+]/g, '');
+    var okPhone = phone.replace(/\D/g, '').length >= 9;
+    return {
+      fName: v.name.length >= 2,
+      fPhone: okPhone,
+      fArea: v.area.length >= 2,
+      fAddress: v.address.length >= 4,
+      fTime: v.time.length >= 2
+    };
+  }
+
+  function buildMessage() {
+    var v = readForm();
+    var t = cartTotal();
+    var out = [];
+    out.push('أهلاً، عايز أطلب من خليها محاشي:');
+    out.push('');
+    cartLines().forEach(function (l) {
+      if (l.dish.from) {
+        out.push('• ' + l.dish.title + ' × ' + l.qty + ' — تبدأ من 85 جنيه (السعر يتحدد على واتساب)');
+      } else {
+        out.push('• ' + l.dish.title + ' × ' + l.qty + ' = ' + (l.dish.value * l.qty) + ' جنيه');
+      }
+    });
+    out.push('');
+    out.push('الإجمالي: ' + t.total + ' جنيه' + (t.fromItems.length ? ' (غير شامل ' + t.fromItems.join('، ') + ')' : ''));
+    out.push('');
+    out.push('الاسم: ' + (v.name || '—'));
+    out.push('الموبايل: ' + (v.phone || '—'));
+    out.push('المنطقة: ' + (v.area || '—'));
+    out.push('العنوان: ' + (v.address || '—'));
+    out.push('وقت التوصيل المفضل: ' + (v.time || '—'));
+    if (v.notes) out.push('ملاحظات: ' + v.notes);
+    return out.join('\n');
+  }
+
+  function waUrl(text) {
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+  }
+
+  function updatePreview() {
+    var box = $('previewText');
+    if (!box) return;
+    box.textContent = itemCount() ? buildMessage() : 'السلة فاضية.';
+  }
+
+  FIELDS.forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      el.closest('.field').classList.remove('is-bad');
+      $('formError').hidden = true;
+      updatePreview();
+    });
+  });
+
+  $('stepForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = readForm();
+    var ok = valid(v);
+    var bad = false;
+    Object.keys(ok).forEach(function (id) {
+      var field = $(id).closest('.field');
+      if (!ok[id]) { field.classList.add('is-bad'); bad = true; }
+      else field.classList.remove('is-bad');
+    });
+    if (itemCount() === 0) { showStep('cart'); return; }
+    if (bad) {
+      $('formError').hidden = false;
+      var first = $('stepForm').querySelector('.field.is-bad input');
+      if (first) first.focus();
+      return;
+    }
+    $('formError').hidden = true;
+    save(INFO_KEY, v);
+    var text = buildMessage();
+    var url = waUrl(text);
+    var win = window.open(url, '_blank', 'noopener');
+    var fallback = $('waFallback');
+    if (!win) {
+      if (fallback) { fallback.href = url; fallback.hidden = false; fallback.focus(); }
+      toast('افتح واتساب من اللينك تحت');
+      return;
+    }
+    if (fallback) fallback.hidden = true;
+    toast('جهزنا رسالتك في واتساب، ابعتها من هناك');
+    cart = {};
+    save(CART_KEY, cart);
+    paintCart();
+    closeCart();
+  });
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.hidden = true; }, 2400);
+  }
+
+  /* ---------- init ---------- */
+  renderChips();
+  renderGrid();
+  paintCart();
+
+  window.addEventListener('scroll', function () {
+    document.getElementById('siteHead').classList.toggle('is-stuck', window.scrollY > 6);
+  }, { passive: true });
+})();
