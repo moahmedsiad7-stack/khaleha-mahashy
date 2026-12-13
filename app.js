@@ -3,6 +3,8 @@
   'use strict';
 
   var WA = '201032904733';
+  var DELIVERY_FEE = 50;
+  var DELIVERY_AREA = 'العاشر من رمضان';
 
   var dishes = [
     { n: 1, title: 'محشي ورق عنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'warak.jpg', alt: 'محشي ورق عنب في علبة بلاستيك' },
@@ -164,13 +166,14 @@
   }
 
   function cartTotal() {
-    var total = 0, fixedCount = 0, fromItems = [];
+    var items = 0, fixedCount = 0, fromItems = [];
     cartLines().forEach(function (l) {
       if (l.dish.from) { fromItems.push(l.dish.title); return; }
-      total += l.dish.value * l.qty;
+      items += l.dish.value * l.qty;
       fixedCount += l.qty;
     });
-    return { total: total, fixedCount: fixedCount, fromItems: fromItems };
+    var delivery = itemCount() > 0 ? DELIVERY_FEE : 0;
+    return { items: items, delivery: delivery, total: items + delivery, fixedCount: fixedCount, fromItems: fromItems };
   }
 
   function itemCount() {
@@ -279,6 +282,8 @@
     });
 
     var t = cartTotal();
+    $('itemsValue').textContent = money(t.items);
+    $('deliveryValue').textContent = money(t.delivery);
     $('totalValue').textContent = money(t.total);
     var note = $('totalNote');
     if (t.fromItems.length) {
@@ -402,11 +407,14 @@
       var key = id.slice(1).toLowerCase();
       if (info[key] && !$(id).value) $(id).value = info[key];
     });
+    if (!$('fArea').value.trim()) $('fArea').value = DELIVERY_AREA;
   }
 
   function readForm() {
     var out = {};
     FIELDS.forEach(function (id) { out[id.slice(1).toLowerCase()] = $(id).value.trim(); });
+    var pay = document.querySelector('input[name="pay"]:checked');
+    out.pay = pay ? pay.value : 'كاش عند الاستلام';
     return out;
   }
 
@@ -436,6 +444,8 @@
       }
     });
     out.push('');
+    out.push('الأصناف: ' + t.items + ' جنيه');
+    out.push('التوصيل (' + DELIVERY_AREA + '): ' + t.delivery + ' جنيه');
     out.push('الإجمالي: ' + t.total + ' جنيه' + (t.fromItems.length ? ' (غير شامل ' + t.fromItems.join('، ') + ')' : ''));
     out.push('');
     out.push('الاسم: ' + (v.name || '—'));
@@ -443,6 +453,7 @@
     out.push('المنطقة: ' + (v.area || '—'));
     out.push('العنوان: ' + (v.address || '—'));
     out.push('وقت التوصيل المفضل: ' + (v.time || '—'));
+    out.push('الدفع: ' + (v.pay || 'كاش عند الاستلام'));
     if (v.notes) out.push('ملاحظات: ' + v.notes);
     return out.join('\n');
   }
@@ -464,6 +475,10 @@
       $('formError').hidden = true;
       updatePreview();
     });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="pay"]'), function (r) {
+    r.addEventListener('change', updatePreview);
   });
 
   $('stepForm').addEventListener('submit', function (e) {
