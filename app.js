@@ -16,7 +16,7 @@
     { n: 5, title: 'صينية جلاش', price: '270 جنيه', value: 270, group: 'plates', photo: 'gelaa.jpg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
     { n: 6, title: 'كفتة حاتي', price: '325 جنيه', value: 325, group: 'plates', photo: 'kafta-hati.jpg', alt: 'أصابع كفتة في علبتين' },
     { n: 7, title: 'كفتة روز', price: '260 جنيه', value: 260, group: 'plates', photo: 'kafta-rose.jpg', alt: 'أصابع كفتة وردية مرتبة في علبة' },
-    { n: 8, title: 'فراخ متبلة', price: '250 جنيه', value: 250, group: 'plates', photo: 'farakh-motabla.jpg', alt: 'قطع فراخ متبلة في كيس بلاستيك' },
+    { n: 8, title: 'فراخ متبلة', price: '250 جنيه', value: 250, group: 'tawook', photo: 'farakh-motabla.jpg', alt: 'قطع فراخ متبلة في كيس بلاستيك' },
     { n: 9, title: 'ممبار بلدي متحمر', price: '300 جنيه', value: 300, group: 'plates', photo: 'mombar.jpg', alt: 'ممبار بلدي متحمر بالبقدونس في ورق فويل' },
     { n: 10, title: 'صينية بطاطس بالفراخ', price: '300 جنيه', value: 300, group: 'plates', photo: 'batates.jpg', alt: 'صينية بطاطس بالفراخ في صينية فويل' },
     { n: 11, title: 'محشي بصل', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'basal.jpg', alt: 'بصل محشي في علبة بلاستيك' },
