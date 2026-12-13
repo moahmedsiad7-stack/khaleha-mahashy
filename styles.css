@@ -532,6 +532,24 @@ bdi{unicode-bidi:isolate}
   animation:sheetUp 300ms var(--ease) both;
 }
 @keyframes sheetUp{from{transform:translateY(22px);opacity:.6}to{transform:none;opacity:1}}
+
+/* placeholder tile for items with no photo yet */
+.card-tile,.line-tile,.sheet-tile{
+  display:grid;
+  place-items:center;
+  color:rgba(140,104,58,.42);
+  background:
+    repeating-linear-gradient(0deg,rgba(160,120,70,.10) 0 12px,rgba(160,120,70,.03) 12px 24px),
+    repeating-linear-gradient(90deg,rgba(160,120,70,.10) 0 12px,rgba(160,120,70,.03) 12px 24px),
+    #faf5ec;
+}
+.card-tile{width:100%;aspect-ratio:1/1}
+.card-tile svg{width:36%;height:36%}
+.line-tile{width:54px;height:54px;flex:0 0 54px;border-radius:var(--r-sm)}
+.line-tile svg{width:30px;height:30px}
+.sheet-tile{width:100%;aspect-ratio:4/3;max-height:42dvh}
+.sheet-tile svg{width:84px;height:84px}
+.sheet-photo[hidden],.sheet-tile[hidden]{display:none}
 .sheet-photo{
   width:100%;
   height:auto;
