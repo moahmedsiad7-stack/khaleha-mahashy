@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf2e0">
+<title>خليها محاشي — أكل بيتي، والطلب على واتساب</title>
+<meta name="description" content="15 صنف من المحاشي والأطباق والصواني من خليها محاشي. اختار صنفك وابعته على واتساب 01032904733.">
+<link rel="stylesheet" href="main.css">
+<style>
+  html, body, #root { position: static !important; height: auto !important; overflow: visible !important; overflow-x: clip !important; overscroll-behavior: auto !important; }
+  body:has(> #root > .artifact-card) { background: transparent }
+  body:has(> #root > .artifact-card) > #root { padding: 0 }
+  #root > .artifact-card { border-radius: 0; box-shadow: none; background: transparent }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  // The page runs on its own here, so it gets the same small bridge the File viewer provides.
+  window.instinctFile = Object.freeze({
+    initialRoute: decodeURIComponent(location.hash.slice(1) || '/'),
+    route: function (path) {
+      if (typeof path === 'string' && path.charAt(0) === '/' && path.charAt(1) !== '/' && path.length <= 2048) {
+        history.replaceState(null, '', '#' + path);
+      }
+    },
+    asset: function (value) { try { return new URL(value, location.href).href; } catch (e) { return value; } },
+    request: function () { return Promise.resolve({ status: 'unavailable' }); },
+    live: { subscribe: function () { return function () {}; }, hold: function () {}, reveal: function () {} }
+  });
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
