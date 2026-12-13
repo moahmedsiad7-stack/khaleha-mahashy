@@ -52,6 +52,12 @@
       <button class="btn btn-primary btn-lg" type="button" id="heroOrder">اطلب على واتساب</button>
       <a class="hero-tel" href="tel:+201032904733"><bdi>01032904733</bdi></a>
     </div>
+    <ul class="facts">
+      <li><span class="fact-k">التوصيل</span><span class="fact-v">50 جنيه</span></li>
+      <li><span class="fact-k">منطقة التوصيل</span><span class="fact-v">العاشر من رمضان</span></li>
+      <li><span class="fact-k">الدفع</span><span class="fact-v">كاش عند الاستلام أو تحويل إلكتروني</span></li>
+      <li><span class="fact-k">المواعيد</span><span class="fact-v">من 9 صباحاً لـ 9 ليلاً</span></li>
+    </ul>
   </section>
 
   <section class="catalog" aria-labelledby="menuTitle">
@@ -116,6 +122,14 @@
         <p class="cart-empty" id="cartEmpty">السلة فاضية. اختار صنف من القائمة وابدأ طلبك.</p>
         <div class="totals" id="totals">
           <div class="totals-row">
+            <span>الأصناف</span>
+            <span class="totals-num" id="itemsValue">0 جنيه</span>
+          </div>
+          <div class="totals-row">
+            <span>التوصيل <span class="totals-sub">داخل العاشر من رمضان</span></span>
+            <span class="totals-num" id="deliveryValue">50 جنيه</span>
+          </div>
+          <div class="totals-row totals-row-sum">
             <span>الإجمالي</span>
             <strong id="totalValue">0 جنيه</strong>
           </div>
@@ -126,6 +140,10 @@
 
       <!-- step 2: details -->
       <form class="step" id="stepForm" hidden novalidate>
+        <ul class="checkout-info">
+          <li>التوصيل 50 جنيه داخل العاشر من رمضان.</li>
+          <li>المواعيد من 9 صباحاً لـ 9 ليلاً.</li>
+        </ul>
         <p class="step-lede">اكتب بياناتك، وإحنا نجهزلك رسالة واتساب كاملة فيها الطلب والإجمالي.</p>
         <div class="field">
           <label for="fName">الاسم</label>
@@ -137,7 +155,8 @@
         </div>
         <div class="field">
           <label for="fArea">المنطقة</label>
-          <input id="fArea" name="area" type="text" placeholder="المنطقة أو الحي" required>
+          <input id="fArea" name="area" type="text" placeholder="العاشر من رمضان" value="العاشر من رمضان" required>
+          <p class="field-hint">التوصيل داخل العاشر من رمضان.</p>
         </div>
         <div class="field">
           <label for="fAddress">العنوان</label>
@@ -146,6 +165,19 @@
         <div class="field">
           <label for="fTime">وقت التوصيل المفضل</label>
           <input id="fTime" name="time" type="text" placeholder="مثال: النهاردة بعد المغرب" required>
+        </div>
+        <div class="field">
+          <span class="label">طريقة الدفع</span>
+          <div class="pay">
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="كاش عند الاستلام" checked>
+              <span>كاش عند الاستلام</span>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="تحويل إلكتروني على 01032904733">
+              <span>تحويل إلكتروني على <bdi>01032904733</bdi></span>
+            </label>
+          </div>
         </div>
         <div class="field">
           <label for="fNotes">ملاحظات <span class="opt">(اختياري)</span></label>
