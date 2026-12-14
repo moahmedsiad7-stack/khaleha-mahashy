@@ -6,6 +6,7 @@
 
   var WA = '201032904733';
   var DELIVERY_FEE = 50;
+  var OFFER_DELIVERY = 30;
   var DELIVERY_AREA = 'العاشر من رمضان';
 
   var dishes = [
@@ -48,6 +49,20 @@
 
   var byId = {};
   dishes.forEach(function (d) { byId[d.n] = d; });
+
+  /* the 3kg offer: 3 x 90 = 270, delivery 30 instead of 50, total 300 */
+  var OFFER = {
+    n: 26,
+    title: 'عرض 3 كيلو محشي',
+    price: '270 جنيه',
+    value: 270,
+    group: 'mahshi',
+    offer: true,
+    photo: 'moshakal.jpg',
+    alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك',
+    note: '3 كيلو محشي بـ 270 جنيه، والتوصيل 30 جنيه بدل 50. الإجمالي 300 جنيه.'
+  };
+  byId[OFFER.n] = OFFER;
 
   var CART_KEY = 'khaleha.cart.v1';
   var INFO_KEY = 'khaleha.info.v1';
@@ -187,14 +202,15 @@
   }
 
   function cartTotal() {
-    var items = 0, fixedCount = 0, fromItems = [];
+    var items = 0, fixedCount = 0, fromItems = [], hasOffer = false;
     cartLines().forEach(function (l) {
       if (l.dish.from) { fromItems.push(l.dish.title); return; }
+      if (l.dish.offer) hasOffer = true;
       items += l.dish.value * l.qty;
       fixedCount += l.qty;
     });
-    var delivery = itemCount() > 0 ? DELIVERY_FEE : 0;
-    return { items: items, delivery: delivery, total: items + delivery, fixedCount: fixedCount, fromItems: fromItems };
+    var delivery = itemCount() > 0 ? (hasOffer ? OFFER_DELIVERY : DELIVERY_FEE) : 0;
+    return { items: items, delivery: delivery, total: items + delivery, fixedCount: fixedCount, fromItems: fromItems, offer: hasOffer };
   }
 
   function itemCount() {
@@ -320,6 +336,8 @@
     } else {
       note.hidden = true;
     }
+    var offerNote = $('offerNote');
+    if (offerNote) offerNote.hidden = !t.offer;
   }
 
   /* ---------- dish sheet ---------- */
@@ -339,9 +357,11 @@
     }
     $('dishName').textContent = d.title;
     $('dishPrice').textContent = d.price;
-    $('dishNote').textContent = d.from
-      ? 'تبدأ من 85 جنيه، والتفاصيل تتفق عليها على واتساب.'
-      : (d.ready ? 'جاهز للتسوية. اختار الكمية وزودها على سلة الطلب.' : 'اختار الكمية وزودها على سلة الطلب.');
+    $('dishNote').textContent = d.note
+      ? d.note
+      : (d.from
+        ? 'تبدأ من 85 جنيه، والتفاصيل تتفق عليها على واتساب.'
+        : (d.ready ? 'جاهز للتسوية. اختار الكمية وزودها على سلة الطلب.' : 'اختار الكمية وزودها على سلة الطلب.'));
     $('qVal').textContent = '1';
     $('qMinus').disabled = true;
     $('qPlus').disabled = false;
@@ -482,7 +502,7 @@
     });
     out.push('');
     out.push('الأصناف: ' + t.items + ' جنيه');
-    out.push('التوصيل (' + DELIVERY_AREA + '): ' + t.delivery + ' جنيه');
+    out.push('التوصيل (' + DELIVERY_AREA + ')' + (t.offer ? ' — عرض 3 كيلو' : '') + ': ' + t.delivery + ' جنيه');
     out.push('الإجمالي: ' + t.total + ' جنيه' + (t.fromItems.length ? ' (غير شامل ' + t.fromItems.join('، ') + ')' : ''));
     out.push('');
     out.push('الاسم: ' + (v.name || '—'));
@@ -565,6 +585,11 @@
   }
 
   /* ---------- init ---------- */
+  var offerBtn = document.getElementById('offerAdd');
+  if (offerBtn) {
+    offerBtn.addEventListener('click', function () { addToCart(OFFER.n, 1); });
+  }
+
   var introEl = document.getElementById('heroIntro');
   if (introEl) {
     introEl.textContent = dishes.length + ' صنف من المحشي والأطباق والصواني. الطلب والاستفسار على واتساب.';
