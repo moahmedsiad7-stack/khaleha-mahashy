@@ -1143,3 +1143,85 @@ body.is-locked{
 @media (min-width:860px){
   .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* ---- 3kg offer card ---- */
+.offer{
+  max-width:960px;
+  margin:0 auto;
+  padding:var(--s-5) clamp(14px,4vw,24px) 0;
+}
+.offer-card{
+  display:grid;
+  gap:var(--s-2);
+  max-width:560px;
+  margin:0 auto;
+  padding:var(--s-5) var(--s-4) var(--s-4);
+  border:1.5px solid var(--gold);
+  border-radius:var(--r-lg);
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,244,214,.95),rgba(255,244,214,0) 70%),
+    linear-gradient(180deg,#fff8e8,#fdeccb);
+  box-shadow:var(--shadow-1);
+  text-align:center;
+}
+.offer-flag{
+  justify-self:center;
+  padding:3px 16px 4px;
+  border-radius:var(--r-pill);
+  background:linear-gradient(180deg,var(--red-1),var(--red-2));
+  box-shadow:0 3px 10px rgba(163,15,22,.22),inset 0 1px 0 rgba(255,255,255,.24);
+  color:#fff;
+  font-size:var(--t-xs);
+  font-weight:800;
+  line-height:1.8;
+}
+.offer-title{
+  font-size:clamp(20px,5.6vw,25px);
+  font-weight:800;
+  line-height:1.55;
+  color:#8c3a22;
+  text-wrap:balance;
+}
+.offer-line{
+  color:var(--ink-2);
+  font-size:var(--t-sm);
+  font-weight:600;
+  line-height:1.9;
+}
+.offer-line b{
+  color:var(--ink);
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.offer-total{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  justify-self:center;
+  margin:2px 0 4px;
+  padding:5px 18px;
+  border:1px dashed var(--gold);
+  border-radius:var(--r-pill);
+  background:var(--paper);
+  color:var(--ink-2);
+  font-size:var(--t-sm);
+  font-weight:700;
+  line-height:1.8;
+}
+.offer-total strong{
+  color:var(--red-2);
+  font-size:var(--t-lg);
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.offer-card .btn{
+  width:100%;
+  max-width:420px;
+  justify-self:center;
+}
+.offer-note{
+  color:var(--ink-3);
+  font-size:var(--t-xs);
+  line-height:1.8;
+}
