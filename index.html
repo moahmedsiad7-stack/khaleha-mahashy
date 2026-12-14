@@ -11,7 +11,7 @@
 <meta property="og:image" content="warak.jpg">
 <link rel="preload" href="fonts.css?v=2" as="style">
 <link rel="stylesheet" href="fonts.css?v=2">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -58,6 +58,17 @@
       <li><span class="fact-k">الدفع</span><span class="fact-v">كاش عند الاستلام أو تحويل إلكتروني</span></li>
       <li><span class="fact-k">المواعيد</span><span class="fact-v">من 9 صباحاً لـ 9 ليلاً</span></li>
     </ul>
+  </section>
+
+  <section class="offer" aria-labelledby="offerTitle">
+    <div class="offer-card">
+      <span class="offer-flag">عرض</span>
+      <h2 class="offer-title" id="offerTitle">3 كيلو محشي + توصيل 30 جنيه</h2>
+      <p class="offer-line">3 كيلو محشي بـ <b>270 جنيه</b>، والتوصيل <b>30 جنيه</b> بس بدل 50.</p>
+      <p class="offer-total">الإجمالي <strong>300 جنيه</strong></p>
+      <button class="btn btn-primary btn-lg btn-block" type="button" id="offerAdd">ضيف العرض للسلة</button>
+      <p class="offer-note">التوصيل داخل العاشر من رمضان. العرض على المحشي.</p>
+    </div>
   </section>
 
   <section class="catalog" aria-labelledby="menuTitle">
@@ -135,6 +146,7 @@
             <strong id="totalValue">0 جنيه</strong>
           </div>
           <p class="totals-note" id="totalNote" hidden></p>
+          <p class="totals-note" id="offerNote" hidden>عرض 3 كيلو محشي: التوصيل 30 جنيه بدل 50.</p>
         </div>
         <button class="btn btn-primary btn-block btn-lg" type="button" id="toCheckout" disabled>إتمام الطلب</button>
       </div>
@@ -142,7 +154,7 @@
       <!-- step 2: details -->
       <form class="step" id="stepForm" hidden novalidate>
         <ul class="checkout-info">
-          <li>التوصيل 50 جنيه داخل العاشر من رمضان.</li>
+          <li>التوصيل 50 جنيه داخل العاشر من رمضان، و30 جنيه مع عرض الـ3 كيلو.</li>
           <li>المواعيد من 9 صباحاً لـ 9 ليلاً.</li>
         </ul>
         <p class="step-lede">اكتب بياناتك، وإحنا نجهزلك رسالة واتساب كاملة فيها الطلب والإجمالي.</p>
@@ -204,6 +216,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
