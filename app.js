@@ -53,7 +53,10 @@
     { n: 32, title: 'شاورما متبلة بدون خضار', price: '290 جنيه', value: 290, group: 'tawook', photo: 'shawarma-ready.svg', alt: 'شاورما متبلة بدون خضار في علبتين بلاستيك' },
     { n: 27, title: 'محشي خس', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: null, alt: '' },
     { n: 28, title: 'صينية مكرونة بشاميل', price: '300 جنيه', value: 300, group: 'plates', photo: 'bechamel-tray.svg', alt: 'صينية مكرونة بشاميل بالجبنة في صينية فويل' },
-    { n: 29, title: 'كيس بسلة بالجزر', price: '65 جنيه', value: 65, group: 'prep', photo: null, alt: '' }
+    { n: 29, title: 'كيس بسلة بالجزر', price: '65 جنيه', value: 65, group: 'prep', photo: null, alt: '' },
+    { n: 33, title: 'سمبوسة جبنة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: null, alt: '' },
+    { n: 34, title: 'سمبوسة لحمة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: null, alt: '' },
+    { n: 35, title: 'سمبوسة فراخ نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: null, alt: '' }
   ];
 
   var filters = [
