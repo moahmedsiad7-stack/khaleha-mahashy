@@ -27,7 +27,7 @@
     { n: 2, title: 'محشي كرنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'karnab.jpg', alt: 'لفائف محشي كرنب وكوسة في علبتين' },
     { n: 3, title: 'محشي كوسة', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'koosa.jpg', alt: 'كوسة محشية في علبة بلاستيك' },
     { n: 4, title: 'حمام', price: '300 جنيه', value: 300, group: 'plates', photo: 'hamam.jpg', alt: 'حمام محمر في ورق فويل' },
-    { n: 5, title: 'صينية جلاش جاهزة للتسوية', price: '270 جنيه', value: 270, group: 'plates', ready: true, photo: 'gelaa.jpg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
+    { n: 5, title: 'صينية جلاش جاهزة للتسوية', price: '270 جنيه', value: 270, group: 'plates', ready: true, photo: 'gelaa-ready.svg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
     { n: 30, title: 'صينية جلاش', price: '300 جنيه', value: 300, group: 'plates', photo: 'gelaa-tray.svg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
     { n: 6, title: 'كفتة حاتي', price: '325 جنيه', value: 325, group: 'plates', photo: 'kafta-hati.jpg', alt: 'أصابع كفتة في علبتين' },
     { n: 7, title: 'كفتة روز', price: '260 جنيه', value: 260, group: 'plates', photo: 'kafta-rose.jpg', alt: 'أصابع كفتة وردية مرتبة في علبة' },
