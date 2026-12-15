@@ -5,6 +5,19 @@
   var TILE_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 13c8.5 6.5 13 13 13 19.5A13 13 0 0 1 19 32.5C19 26 23.5 19.5 32 13z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M32 21v22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M24 33l8 5 8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var WA = '201032904733';
+ var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeoB2drXwOX3EkErDHZPtHdAZD9InlRH_RuauGex-2c81nRnA/formResponse';
+ var ENTRY = {
+   name: 'entry.288657698',
+   phone: 'entry.188249467',
+   area: 'entry.804244072',
+   address: 'entry.1372955322',
+   time: 'entry.1455028420',
+   pay: 'entry.2078696020',
+   items: 'entry.1784626248',
+   total: 'entry.2138283869',
+   notes: 'entry.1712029990',
+   units: 'entry.177696847'
+ };
   var DELIVERY_FEE = 50;
   var OFFER_DELIVERY = 30;
   var DELIVERY_AREA = 'العاشر من رمضان';
@@ -560,6 +573,7 @@
     }
     $('formError').hidden = true;
     save(INFO_KEY, v);
+    logOrder(v);
     var text = buildMessage();
     var url = waUrl(text);
     var win = window.open(url, '_blank', 'noopener');
@@ -576,6 +590,33 @@
     paintCart();
     closeCart();
   });
+
+  function logOrder(v) {
+    if (!FORM_URL) return;
+    var t = cartTotal();
+    var lines = cartLines();
+    var itemsText = lines.map(function (l) {
+      return l.dish.title + ' ×' + l.qty;
+    }).join(' | ');
+    var units = [];
+    lines.forEach(function (l) {
+      for (var i = 0; i < l.qty; i++) units.push(l.dish.title);
+    });
+    var body = new URLSearchParams();
+    body.set(ENTRY.name, v.name);
+    body.set(ENTRY.phone, v.phone);
+    body.set(ENTRY.area, v.area);
+    body.set(ENTRY.address, v.address);
+    body.set(ENTRY.time, v.time);
+    body.set(ENTRY.pay, v.pay);
+    body.set(ENTRY.items, itemsText);
+    body.set(ENTRY.total, String(t.total));
+    body.set(ENTRY.notes, v.notes || '');
+    body.set(ENTRY.units, units.join('، '));
+    try {
+      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body.toString(), keepalive: true });
+    } catch (e) {}
+  }
 
   /* ---------- toast ---------- */
   var toastTimer = null;
@@ -605,3 +646,4 @@
     document.getElementById('siteHead').classList.toggle('is-stuck', window.scrollY > 6);
   }, { passive: true });
 })();
+
