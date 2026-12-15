@@ -37,11 +37,11 @@
     { n: 10, title: 'صينية بطاطس بالفراخ', price: '300 جنيه', value: 300, group: 'plates', photo: 'batates.jpg', alt: 'صينية بطاطس بالفراخ في صينية فويل' },
     { n: 11, title: 'محشي بصل', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'basal.jpg', alt: 'بصل محشي في علبة بلاستيك' },
     { n: 12, title: 'كرنب مسلوق', price: '60 جنيه', value: 60, group: 'prep', photo: 'karnab-maslooq.jpg', alt: 'ورق كرنب مسلوق في كيس بلاستيك' },
-    { n: 13, title: 'محشي مشكل', price: '95 جنيه', value: 95, group: 'mahshi', photo: 'moshakal.jpg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
+    { n: 13, title: 'محشي مشكل', price: '95 جنيه', value: 95, group: 'mahshi', photo: 'mashy-mix-ready.svg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
     { n: 14, title: 'محشي بتنجان', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'betengan.jpg', alt: 'باذنجان محشي في علبة بلاستيك' },
     { n: 15, title: 'وجبات الخير', price: 'تبدأ من 85 جنيه', value: 85, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' },
     { n: 16, title: 'محشي فلفل', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'pepper.svg', alt: 'فلفل أخضر صغير محشي بالأرز على طبق' },
-    { n: 17, title: 'كوسة متقورة', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: 'كوسة مقورة جاهزة للحشي في صينية' },
+    { n: 17, title: 'كوسة متقورة', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: 'koosa-ready.svg', alt: 'كوسة مقورة جاهزة للحشي في صينية' },
     { n: 18, title: 'بتنجان متقور', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: '' },
     { n: 19, title: 'كيس صلصة بيور', price: '40 جنيه', value: 40, group: 'prep', photo: 'salsa.svg', alt: 'كيس صلصة طماطم بيور' },
     { n: 20, title: 'كيس خضرة', price: '20 جنيه', value: 20, group: 'prep', photo: null, alt: '' },
@@ -54,9 +54,9 @@
     { n: 27, title: 'محشي خس', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: null, alt: '' },
     { n: 28, title: 'صينية مكرونة بشاميل', price: '300 جنيه', value: 300, group: 'plates', photo: 'bechamel-tray.svg', alt: 'صينية مكرونة بشاميل بالجبنة في صينية فويل' },
     { n: 29, title: 'كيس بسلة بالجزر', price: '65 جنيه', value: 65, group: 'prep', photo: null, alt: '' },
-    { n: 33, title: 'سمبوسة جبنة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: null, alt: '' },
-    { n: 34, title: 'سمبوسة لحمة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: null, alt: '' },
-    { n: 35, title: 'سمبوسة فراخ نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: null, alt: '' }
+    { n: 33, title: 'سمبوسة جبنة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: 'sambousa-ready.svg', alt: 'مثلثات سمبوسة نص كيلو مرتبة في علبة بلاستيك' },
+    { n: 34, title: 'سمبوسة لحمة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: 'sambousa-ready.svg', alt: 'مثلثات سمبوسة نص كيلو مرتبة في علبة بلاستيك' },
+    { n: 35, title: 'سمبوسة فراخ نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: 'sambousa-ready.svg', alt: 'مثلثات سمبوسة نص كيلو مرتبة في علبة بلاستيك' }
   ];
 
   var filters = [
