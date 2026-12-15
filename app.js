@@ -66,17 +66,17 @@
   var byId = {};
   dishes.forEach(function (d) { byId[d.n] = d; });
 
-  /* the 3kg offer: 3 x 90 = 270, delivery 30 instead of 50, total 300 */
+  /* the 3kg offer: cabbage mahshi only, 285, delivery 30 instead of 50, total 315 */
   var OFFER = {
     n: 26,
-    title: 'عرض 3 كيلو محشي',
-    price: '270 جنيه',
-    value: 270,
+    title: 'عرض 3 كيلو محشي كرنب',
+    price: '285 جنيه',
+    value: 285,
     group: 'mahshi',
     offer: true,
     photo: 'moshakal.jpg',
     alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك',
-    note: '3 كيلو محشي بـ 270 جنيه، والتوصيل 30 جنيه بدل 50. الإجمالي 300 جنيه.'
+    note: '3 كيلو محشي كرنب بـ 285 جنيه، والتوصيل 30 جنيه بدل 50. الإجمالي 315 جنيه.'
   };
   byId[OFFER.n] = OFFER;
 
@@ -518,7 +518,7 @@
     });
     out.push('');
     out.push('الأصناف: ' + t.items + ' جنيه');
-    out.push('التوصيل (' + DELIVERY_AREA + ')' + (t.offer ? ' — عرض 3 كيلو' : '') + ': ' + t.delivery + ' جنيه');
+    out.push('التوصيل (' + DELIVERY_AREA + ')' + (t.offer ? ' — عرض 3 كيلو كرنب' : '') + ': ' + t.delivery + ' جنيه');
     out.push('الإجمالي: ' + t.total + ' جنيه' + (t.fromItems.length ? ' (غير شامل ' + t.fromItems.join('، ') + ')' : ''));
     out.push('');
     out.push('الاسم: ' + (v.name || '—'));
@@ -592,7 +592,6 @@
   });
 
   function logOrder(v) {
-    if (!FORM_URL) return;
     var t = cartTotal();
     var lines = cartLines();
     var itemsText = lines.map(function (l) {
@@ -602,6 +601,16 @@
     lines.forEach(function (l) {
       for (var i = 0; i < l.qty; i++) units.push(l.dish.title);
     });
+    var payload = {
+      name: v.name, phone: v.phone, area: v.area, address: v.address,
+      time: v.time, pay: v.pay, items: itemsText, total: t.total,
+      notes: v.notes || '', units: units.join('، ')
+    };
+    if (window.OrderLog && window.OrderLog.submit) {
+      window.OrderLog.submit(payload);
+      return;
+    }
+    if (!FORM_URL) return;
     var body = new URLSearchParams();
     body.set(ENTRY.name, v.name);
     body.set(ENTRY.phone, v.phone);
@@ -646,4 +655,3 @@
     document.getElementById('siteHead').classList.toggle('is-stuck', window.scrollY > 6);
   }, { passive: true });
 })();
-
