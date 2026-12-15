@@ -36,7 +36,8 @@
     { n: 24, title: 'فلفل متقور', price: '35 جنيه', value: 35, group: 'prep', photo: null, alt: '' },
     { n: 25, title: 'بانيه متبل', price: '270 جنيه', value: 270, group: 'tawook', photo: 'baneh.svg', alt: 'بانيه متبل مغطى بالبقسماط في علبة بلاستيك' },
     { n: 27, title: 'محشي خس', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: null, alt: '' },
-    { n: 28, title: 'صينية مكرونة بشاميل', price: '300 جنيه', value: 300, group: 'plates', photo: 'bechamel-tray.svg', alt: 'صينية مكرونة بشاميل بالجبنة في صينية فويل' }
+    { n: 28, title: 'صينية مكرونة بشاميل', price: '300 جنيه', value: 300, group: 'plates', photo: 'bechamel-tray.svg', alt: 'صينية مكرونة بشاميل بالجبنة في صينية فويل' },
+    { n: 29, title: 'كيس بسلة بالجزر', price: '65 جنيه', value: 65, group: 'prep', photo: null, alt: '' }
   ];
 
   var filters = [
