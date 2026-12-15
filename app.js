@@ -614,7 +614,7 @@
     body.set(ENTRY.notes, v.notes || '');
     body.set(ENTRY.units, units.join('، '));
     try {
-      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body.toString(), keepalive: true });
+      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body.toString(), keepalive: true });
     } catch (e) {}
   }
 
