@@ -928,7 +928,7 @@ bdi{unicode-bidi:isolate}
   .cart-wrap{justify-items:start;align-items:stretch}
   .cart-panel{
     height:100%;
-    max-height:none;
+    max-height:100dvh;
     max-width:430px;
     border-radius:0;
     animation:drawerIn 280ms var(--ease) both;
@@ -1225,3 +1225,4 @@ body.is-locked{
   font-size:var(--t-xs);
   line-height:1.8;
 }
+
