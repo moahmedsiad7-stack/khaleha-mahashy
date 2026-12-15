@@ -31,7 +31,7 @@
     { n: 19, title: 'كيس صلصة بيور', price: '40 جنيه', value: 40, group: 'prep', photo: 'salsa.svg', alt: 'كيس صلصة طماطم بيور' },
     { n: 20, title: 'كيس خضرة', price: '20 جنيه', value: 20, group: 'prep', photo: null, alt: '' },
     { n: 21, title: 'كيس بسلة', price: '60 جنيه', value: 60, group: 'prep', photo: null, alt: '' },
-    { n: 22, title: 'كيس قلقاس مسلوق', price: '50 جنيه', value: 50, group: 'prep', photo: null, alt: '' },
+    { n: 22, title: 'كيس قلقاس بسلق', price: '50 جنيه', value: 50, group: 'prep', photo: null, alt: '' },
     { n: 23, title: 'شيش طاووق', price: '270 جنيه', value: 270, group: 'tawook', photo: 'shish.svg', alt: 'أسياخ شيش طاووق متبلة على صينية' },
     { n: 24, title: 'فلفل متقور', price: '35 جنيه', value: 35, group: 'prep', photo: null, alt: '' },
     { n: 25, title: 'بانيه متبل', price: '270 جنيه', value: 270, group: 'tawook', photo: 'baneh.svg', alt: 'بانيه متبل مغطى بالبقسماط في علبة بلاستيك' },
