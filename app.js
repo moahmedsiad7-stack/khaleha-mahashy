@@ -14,7 +14,7 @@
     { n: 2, title: 'محشي كرنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'karnab.jpg', alt: 'لفائف محشي كرنب وكوسة في علبتين' },
     { n: 3, title: 'محشي كوسة', price: '90 جنيه', value: 90, group: 'mahshi', ready: true, photo: 'koosa.jpg', alt: 'كوسة محشية في علبة بلاستيك' },
     { n: 4, title: 'حمام', price: '300 جنيه', value: 300, group: 'plates', photo: 'hamam.jpg', alt: 'حمام محمر في ورق فويل' },
-    { n: 5, title: 'صينية جلاش', price: '270 جنيه', value: 270, group: 'plates', photo: 'gelaa.jpg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
+    { n: 5, title: 'صينية جلاش', price: '300 جنيه', value: 300, group: 'plates', photo: 'gelaa-tray.svg', alt: 'صينية جلاش مقطعة مربعات في صينية فويل' },
     { n: 6, title: 'كفتة حاتي', price: '325 جنيه', value: 325, group: 'plates', photo: 'kafta-hati.jpg', alt: 'أصابع كفتة في علبتين' },
     { n: 7, title: 'كفتة روز', price: '260 جنيه', value: 260, group: 'plates', photo: 'kafta-rose.jpg', alt: 'أصابع كفتة وردية مرتبة في علبة' },
     { n: 8, title: 'فراخ متبلة', price: '250 جنيه', value: 250, group: 'tawook', photo: 'farakh-motabla.jpg', alt: 'قطع فراخ متبلة في كيس بلاستيك' },
@@ -36,7 +36,7 @@
     { n: 24, title: 'فلفل متقور', price: '35 جنيه', value: 35, group: 'prep', photo: null, alt: '' },
     { n: 25, title: 'بانيه متبل', price: '270 جنيه', value: 270, group: 'tawook', photo: 'baneh.svg', alt: 'بانيه متبل مغطى بالبقسماط في علبة بلاستيك' },
     { n: 27, title: 'محشي خس', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: null, alt: '' },
-    { n: 28, title: 'صينية مكرونة بشاميل', price: '300 جنيه', value: 300, group: 'plates', photo: null, alt: '' }
+    { n: 28, title: 'صينية مكرونة بشاميل', price: '300 جنيه', value: 300, group: 'plates', photo: 'bechamel-tray.svg', alt: 'صينية مكرونة بشاميل بالجبنة في صينية فويل' }
   ];
 
   var filters = [
