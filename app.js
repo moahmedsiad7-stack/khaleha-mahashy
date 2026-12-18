@@ -23,7 +23,7 @@
   var DELIVERY_AREA = 'العاشر من رمضان';
 
   var dishes = [
-    { n: 1, title: 'محشي ورق عنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'warak.jpg', alt: 'محشي ورق عنب في علبة بلاستيك' },
+    { n: 1, title: 'محشي ورق عنب', price: '105 جنيه', value: 105, group: 'mahshi', ready: true, photo: 'warak.jpg', alt: 'محشي ورق عنب في علبة بلاستيك' },
     { n: 2, title: 'محشي كرنب', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'karnab.jpg', alt: 'لفائف محشي كرنب وكوسة في علبتين' },
     { n: 3, title: 'محشي كوسة', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'koosa.jpg', alt: 'كوسة محشية في علبة بلاستيك' },
     { n: 4, title: 'حمام', price: '300 جنيه', value: 300, group: 'plates', photo: 'hamam.jpg', alt: 'حمام محمر في ورق فويل' },
