@@ -57,7 +57,7 @@
     { n: 33, title: 'سمبوسة جبنة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: 'sambousa-ready.svg', alt: 'مثلثات سمبوسة نص كيلو مرتبة في علبة بلاستيك' },
     { n: 34, title: 'سمبوسة لحمة نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: 'sambousa-ready.svg', alt: 'مثلثات سمبوسة نص كيلو مرتبة في علبة بلاستيك' },
     { n: 35, title: 'سمبوسة فراخ نص كيلو', price: '125 جنيه', value: 125, group: 'prep', photo: 'sambousa-ready.svg', alt: 'مثلثات سمبوسة نص كيلو مرتبة في علبة بلاستيك' },
-    { n: 36, title: 'محشي ورق عنب مستوي', price: '120 جنيه', value: 120, group: 'cooked', photo: 'mahshi-warq-enab-cooked.svg', alt: 'لفائف محشي ورق عنب مستوي على خلفية كريمي' },
+    { n: 36, title: 'محشي ورق عنب مستوي', price: '125 جنيه', value: 125, group: 'cooked', photo: 'mahshi-warq-enab-cooked.svg', alt: 'لفائف محشي ورق عنب مستوي على خلفية كريمي' },
     { n: 37, title: 'محشي كرنب مستوي', price: '120 جنيه', value: 120, group: 'cooked', photo: 'mahshi-koronb-cooked.svg', alt: 'لفائف محشي كرنب مستوي في صينية فويل' },
     { n: 38, title: 'محشي مشكل مستوي', price: '120 جنيه', value: 120, group: 'cooked', photo: 'mahshi-mixed-cooked.svg', alt: 'محشي مشكل مستوي بالكوسة والفلفل والباذنجان في صينية فويل' }
   ];
