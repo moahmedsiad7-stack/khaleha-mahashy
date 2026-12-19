@@ -94,9 +94,12 @@
   byId[OFFER.n] = OFFER;
 
   var CART_KEY = 'khaleha.cart.v1';
+  var SIZE_KEY = 'khaleha.sizes.v1';
   var INFO_KEY = 'khaleha.info.v1';
 
   var cart = load(CART_KEY, {});
+  var sizes = load(SIZE_KEY, {});
+  var cardUI = {};
   var active = 'all';
   var sheetDish = null;
   var sheetQty = 1;
@@ -120,6 +123,21 @@
   var cartCount = $('cartCount');
 
   function money(n) { return n.toLocaleString('en-US') + ' جنيه'; }
+
+  /* ---------- kilo / half kilo ----------
+     The mahshi items (fresh and cooked) can be ordered by the kilo or the half
+     kilo. The half kilo price is half the kilo price rounded to the nearest 5. */
+  function sized(d) {
+    return !!(d && (d.group === 'mahshi' || d.group === 'cooked') && !d.offer && !d.from);
+  }
+  function sizeWord(size) { return size === 'half' ? 'نص كيلو' : 'كيلو'; }
+  function halfPrice(v) { return Math.round(v / 2 / 5) * 5; }
+  function unitPrice(d, size) {
+    return size === 'half' && sized(d) ? halfPrice(d.value) : d.value;
+  }
+  function currentSize(d) {
+    return sized(d) && sizes[d.n] === 'half' ? 'half' : 'kilo';
+  }
 
   /* ---------- catalog ---------- */
   function shown() {
@@ -145,8 +163,74 @@
     });
   }
 
+  function sizeSwitch(d) {
+    var wrap = document.createElement('div');
+    wrap.className = 'size-switch';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'حجم ' + d.title);
+    ['kilo', 'half'].forEach(function (size) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'size-opt' + (currentSize(d) === size ? ' is-on' : '');
+      b.setAttribute('data-size', size);
+      b.setAttribute('aria-pressed', currentSize(d) === size ? 'true' : 'false');
+      b.textContent = sizeWord(size);
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setSize(d, size);
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function setSize(d, size) {
+    if (!sized(d)) return;
+    sizes[d.n] = size === 'half' ? 'half' : 'kilo';
+    save(SIZE_KEY, sizes);
+    paintCardSize(d);
+  }
+
+  function paintCardSize(d) {
+    var ui = cardUI[d.n];
+    var price = money(unitPrice(d, currentSize(d)));
+    if (ui) {
+      ui.pill.textContent = price;
+      ui.media.setAttribute('aria-label', d.title + '، ' + price + '. افتح التفاصيل');
+      ui.add.setAttribute('aria-label', 'أضف ' + d.title + ' ' + sizeWord(currentSize(d)) + ' للسلة');
+      if (ui.sw) {
+        Array.prototype.forEach.call(ui.sw.querySelectorAll('.size-opt'), function (b) {
+          var on = b.getAttribute('data-size') === currentSize(d);
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+    }
+    if (sheetDish && sheetDish.n === d.n && !$('dishWrap').hidden) paintSheetSize(d);
+  }
+
+  function paintSheetSize(d) {
+    var box = $('dishSize');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!sized(d)) { box.hidden = true; return; }
+    box.hidden = false;
+    ['kilo', 'half'].forEach(function (size) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'size-opt' + (currentSize(d) === size ? ' is-on' : '');
+      b.setAttribute('data-size', size);
+      b.setAttribute('aria-pressed', currentSize(d) === size ? 'true' : 'false');
+      b.textContent = sizeWord(size) + ' · ' + money(unitPrice(d, size));
+      b.addEventListener('click', function () { setSize(d, size); });
+      box.appendChild(b);
+    });
+    $('dishPrice').textContent = money(unitPrice(d, currentSize(d)));
+  }
+
   function renderGrid() {
     var list = shown();
+    cardUI = {};
     countEl.textContent = list.length === dishes.length
       ? dishes.length + ' صنف'
       : list.length + ' من ' + dishes.length + ' صنف';
@@ -196,15 +280,15 @@
 
       var pill = document.createElement('span');
       pill.className = 'pill';
-      pill.textContent = d.price;
+      pill.textContent = sized(d) ? money(unitPrice(d, currentSize(d))) : d.price;
 
       var add = document.createElement('button');
       add.type = 'button';
       add.className = 'add';
       add.textContent = 'اطلب';
-      add.setAttribute('aria-label', 'أضف ' + d.title + ' للسلة');
+      add.setAttribute('aria-label', 'أضف ' + d.title + (sized(d) ? ' ' + sizeWord(currentSize(d)) : '') + ' للسلة');
       add.addEventListener('click', function () {
-        addToCart(d.n, 1);
+        addToCart(d.n, 1, currentSize(d));
         add.textContent = 'اتضاف ✓';
         add.classList.add('is-added');
         window.setTimeout(function () {
@@ -213,21 +297,41 @@
         }, 1100);
       });
 
+      var sw = sized(d) ? sizeSwitch(d) : null;
       foot.appendChild(pill);
       foot.appendChild(add);
       body.appendChild(name);
+      if (sw) body.appendChild(sw);
       body.appendChild(foot);
       card.appendChild(media);
       card.appendChild(body);
       grid.appendChild(card);
+      cardUI[d.n] = { pill: pill, media: media, add: add, sw: sw };
+      if (sized(d)) paintCardSize(d);
     });
   }
 
   /* ---------- cart ---------- */
+  /* a line is keyed by dish id, plus 'h' when it is the half kilo, so a kilo and
+     a half kilo of the same dish stay two separate lines */
+  function cartKey(n, size) { return size === 'half' ? n + 'h' : String(n); }
+
+  function parseKey(k) {
+    var s = String(k);
+    if (/^\d+h$/.test(s)) return { n: parseInt(s, 10), size: 'half' };
+    return { n: parseInt(s, 10), size: 'kilo' };
+  }
+
   function cartLines() {
-    return Object.keys(cart).map(function (k) { return byId[k]; }).filter(Boolean).map(function (d) {
-      return { dish: d, qty: cart[d.n] };
-    });
+    return Object.keys(cart).map(function (k) {
+      var p = parseKey(k), d = byId[p.n];
+      if (!d) return null;
+      return {
+        key: k, dish: d, qty: cart[k], size: p.size,
+        unit: unitPrice(d, p.size),
+        sizeText: sized(d) ? sizeWord(p.size) : ''
+      };
+    }).filter(Boolean);
   }
 
   function cartTotal() {
@@ -235,7 +339,7 @@
     cartLines().forEach(function (l) {
       if (l.dish.from) { fromItems.push(l.dish.title); return; }
       if (l.dish.offer) hasOffer = true;
-      items += l.dish.value * l.qty;
+      items += l.unit * l.qty;
       fixedCount += l.qty;
     });
     var delivery = itemCount() > 0 ? (hasOffer ? OFFER_DELIVERY : DELIVERY_FEE) : 0;
@@ -246,19 +350,22 @@
     return Object.keys(cart).reduce(function (sum, k) { return sum + cart[k]; }, 0);
   }
 
-  function addToCart(n, qty) {
-    cart[n] = Math.min(20, (cart[n] || 0) + qty);
+  function addToCart(n, qty, size) {
+    var d = byId[n];
+    var s = sized(d) ? (size === 'half' ? 'half' : 'kilo') : 'kilo';
+    var k = cartKey(n, s);
+    cart[k] = Math.min(20, (cart[k] || 0) + qty);
     save(CART_KEY, cart);
     paintCart();
-    toast(byId[n].title + ' اتضاف للسلة');
+    toast(d.title + (sized(d) ? ' ' + sizeWord(s) : '') + ' اتضاف للسلة');
     cartCount.classList.remove('bump');
     void cartCount.offsetWidth;
     cartCount.classList.add('bump');
   }
 
-  function setQty(n, qty) {
-    if (qty <= 0) delete cart[n];
-    else cart[n] = Math.min(20, qty);
+  function setQty(key, qty) {
+    if (qty <= 0) delete cart[key];
+    else cart[key] = Math.min(20, qty);
     save(CART_KEY, cart);
     paintCart();
   }
@@ -296,12 +403,13 @@
 
       var main = document.createElement('div');
       main.className = 'line-main';
+      var lineLabel = l.dish.title + (l.sizeText ? ' ' + l.sizeText : '');
       var nm = document.createElement('div');
       nm.className = 'line-name';
-      nm.textContent = l.dish.title;
+      nm.textContent = l.sizeText ? l.dish.title + ' — ' + l.sizeText : l.dish.title;
       var unit = document.createElement('div');
       unit.className = 'line-unit';
-      unit.textContent = l.dish.from ? 'تبدأ من 85 جنيه' : l.dish.price;
+      unit.textContent = l.dish.from ? 'تبدأ من 85 جنيه' : money(l.unit);
       main.appendChild(nm);
       main.appendChild(unit);
 
@@ -313,35 +421,35 @@
       var q = document.createElement('div');
       q.className = 'line-qty';
       q.setAttribute('role', 'group');
-      q.setAttribute('aria-label', 'كمية ' + l.dish.title);
+      q.setAttribute('aria-label', 'كمية ' + lineLabel);
       var minus = document.createElement('button');
       minus.type = 'button';
       minus.textContent = '−';
-      minus.setAttribute('aria-label', 'قلل كمية ' + l.dish.title);
+      minus.setAttribute('aria-label', 'قلل كمية ' + lineLabel);
       var val = document.createElement('span');
       val.textContent = l.qty;
       val.setAttribute('aria-live', 'polite');
       var plus = document.createElement('button');
       plus.type = 'button';
       plus.textContent = '+';
-      plus.setAttribute('aria-label', 'زود كمية ' + l.dish.title);
+      plus.setAttribute('aria-label', 'زود كمية ' + lineLabel);
       plus.disabled = l.qty >= 20;
-      minus.addEventListener('click', function () { setQty(l.dish.n, l.qty - 1); });
-      plus.addEventListener('click', function () { setQty(l.dish.n, l.qty + 1); });
+      minus.addEventListener('click', function () { setQty(l.key, l.qty - 1); });
+      plus.addEventListener('click', function () { setQty(l.key, l.qty + 1); });
       q.appendChild(minus);
       q.appendChild(val);
       q.appendChild(plus);
 
       var tot = document.createElement('div');
       tot.className = 'line-total';
-      tot.textContent = l.dish.from ? 'السعر على واتساب' : money(l.dish.value * l.qty);
+      tot.textContent = l.dish.from ? 'السعر على واتساب' : money(l.unit * l.qty);
 
       var rm = document.createElement('button');
       rm.type = 'button';
       rm.className = 'line-remove';
       rm.textContent = 'شيل';
-      rm.setAttribute('aria-label', 'شيل ' + l.dish.title + ' من السلة');
-      rm.addEventListener('click', function () { setQty(l.dish.n, 0); });
+      rm.setAttribute('aria-label', 'شيل ' + lineLabel + ' من السلة');
+      rm.addEventListener('click', function () { setQty(l.key, 0); });
 
       topRow.appendChild(tot);
       topRow.appendChild(rm);
@@ -385,7 +493,8 @@
       $('dishTile').hidden = false;
     }
     $('dishName').textContent = d.title;
-    $('dishPrice').textContent = d.price;
+    $('dishPrice').textContent = sized(d) ? money(unitPrice(d, currentSize(d))) : d.price;
+    paintSheetSize(d);
     $('dishNote').textContent = d.note
       ? d.note
       : (d.from
@@ -418,7 +527,7 @@
   });
   $('dishAdd').addEventListener('click', function () {
     if (!sheetDish) return;
-    addToCart(sheetDish.n, sheetQty);
+    addToCart(sheetDish.n, sheetQty, currentSize(sheetDish));
     closeSheet();
   });
 
@@ -525,8 +634,10 @@
     cartLines().forEach(function (l) {
       if (l.dish.from) {
         out.push('• ' + l.dish.title + ' × ' + l.qty + ' — تبدأ من 85 جنيه (السعر يتحدد على واتساب)');
+      } else if (l.sizeText) {
+        out.push('• ' + l.dish.title + ' ' + l.sizeText + ' ×' + l.qty + ' = ' + (l.unit * l.qty) + ' جنيه');
       } else {
-        out.push('• ' + l.dish.title + ' × ' + l.qty + ' = ' + (l.dish.value * l.qty) + ' جنيه');
+        out.push('• ' + l.dish.title + ' × ' + l.qty + ' = ' + (l.unit * l.qty) + ' جنيه');
       }
     });
     out.push('');
@@ -608,11 +719,12 @@
     var t = cartTotal();
     var lines = cartLines();
     var itemsText = lines.map(function (l) {
-      return l.dish.title + ' ×' + l.qty;
+      return l.dish.title + (l.sizeText ? ' ' + l.sizeText : '') + ' ×' + l.qty;
     }).join(' | ');
     var units = [];
     lines.forEach(function (l) {
-      for (var i = 0; i < l.qty; i++) units.push(l.dish.title);
+      var label = l.dish.title + (l.sizeText ? ' ' + l.sizeText : '');
+      for (var i = 0; i < l.qty; i++) units.push(label);
     });
     var payload = {
       name: v.name, phone: v.phone, area: v.area, address: v.address,
