@@ -39,7 +39,7 @@
     { n: 12, title: 'كرنب مسلوق', price: '60 جنيه', value: 60, group: 'prep', photo: 'karnab-maslooq.jpg', alt: 'ورق كرنب مسلوق في كيس بلاستيك' },
     { n: 13, title: 'محشي مشكل', price: '95 جنيه', value: 95, group: 'mahshi', photo: 'mashy-mix-ready.svg', alt: 'محشي مشكل بالفلفل والباذنجان في علبة بلاستيك' },
     { n: 14, title: 'محشي بتنجان', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'betengan.jpg', alt: 'باذنجان محشي في علبة بلاستيك' },
-    { n: 15, title: 'وجبات الخير', price: 'تبدأ من 85 جنيه', value: 85, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' },
+    { n: 15, title: 'وجبات الخير', price: 'تبدأ من 75 جنيه', value: 75, from: true, group: 'khair', photo: 'khair.jpg', alt: 'صناديق وجبات طعام جاهزة' },
     { n: 16, title: 'محشي فلفل', price: '95 جنيه', value: 95, group: 'mahshi', ready: true, photo: 'pepper.svg', alt: 'فلفل أخضر صغير محشي بالأرز على طبق' },
     { n: 17, title: 'كوسة متقورة', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: 'koosa-ready.svg', alt: 'كوسة مقورة جاهزة للحشي في صينية' },
     { n: 18, title: 'بتنجان متقور', price: '35 جنيه', value: 35, group: 'prep', ready: true, photo: null, alt: '' },
